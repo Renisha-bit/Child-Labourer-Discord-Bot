@@ -1,4 +1,3 @@
-from unittest import result
 
 import discord
 
@@ -329,6 +328,111 @@ def register_cover_commands(
         await ctx.send(
             f"Restored **{song['title']} — {song['artist']}** "
             "to To Be Covered."
+        )
+
+
+    @bot.command(name="coverreview")
+    async def coverreview(ctx: commands.Context):
+        """Display all submissions awaiting moderator review."""
+
+        if not is_moderator(ctx):
+            await ctx.send("You need moderator permissions to do that.")
+            return
+
+        pending_songs = manager.storage.get_songs("review")
+
+        submissions = manager.storage.data.get(
+            "review_submissions",
+            [],
+        )
+
+        pending_submissions = [
+            item for item in submissions
+            if item.get("status") == "review"
+        ]
+
+        if not pending_songs and not pending_submissions:
+            await ctx.send("There are no submissions awaiting review.")
+            return
+
+        channel = await manager.get_channel()
+
+        entries = []
+        number = 1
+
+        # Identified songs awaiting review.
+        for song in pending_songs:
+            recommenders = ", ".join(
+                item.get("display_name", str(item.get("user_id")))
+                for item in song.get("recommenders", [])
+            ) or "Unknown"
+
+            lines = [
+                f"**Review #{number} — Identified Song**",
+                f"**Song:** {song.get('title', 'Unknown')} — "
+                f"{song.get('artist', 'Unknown')}",
+                f"**Recommended by:** {recommenders}",
+                f"**Source:** {song.get('source', 'Unknown')}",
+            ]
+
+            source_url = song.get("source_url")
+            if source_url:
+                lines.append(f"**Link:** {source_url}")
+
+            message_id = song.get("message_id")
+
+            if channel and message_id:
+                try:
+                    original = await channel.fetch_message(message_id)
+                    content = original.content or "[No text content]"
+                    lines.append(f"**Original message:** {content[:500]}")
+                except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+                    lines.append("**Original message:** Unavailable")
+
+            entries.append("\n".join(lines))
+            number += 1
+
+        # Unidentified submissions awaiting review.
+        for submission in pending_submissions:
+            lines = [
+                f"**Review #{number} — Unidentified Submission**",
+                f"**Recommended by:** {submission.get('display_name', 'Unknown')}",
+                f"**Original message:** "
+                f"{submission.get('content', 'Unavailable')[:500]}",
+                f"**Reason:** {submission.get('reason', 'Not specified')}",
+            ]
+
+            entries.append("\n".join(lines))
+            number += 1
+
+        await ctx.send(
+            "**✦ COVER QUEUE — NEEDS REVIEW**",
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
+
+        current = ""
+
+        for entry in entries:
+            addition = entry + "\n\n"
+
+            if current and len(current) + len(addition) > 1800:
+                await ctx.send(
+                    current,
+                    allowed_mentions=discord.AllowedMentions.none(),
+                )
+                current = ""
+
+            current += addition
+
+        if current:
+            await ctx.send(
+                current,
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+
+        await ctx.send(
+            "Use `.coverapprove <number>` or "
+            "`.coverreject <number>` to moderate a submission."
         )
 
     @bot.command(name="coverapprove")
