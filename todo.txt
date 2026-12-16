@@ -1,40 +1,268 @@
+# CHILD LABOURER — DEVELOPMENT TODO
+
+Project: Child Labourer Discord Bot
+Repository: Renisha-bit/Child-Labourer-Discord-Bot
 high to low priority todo list
+==================================================
+1. PRIORITY — EXISTING SYSTEM FIXES
+==================================================
 
-make a new role panel
- 🎸 Rock / Metal
-🎧 Pop / K-pop
-🎤 Hip-hop / Rap
-💜 Indie / Alternative
-🌌 EDM / Electronic
-🌙 Lo-fi / Ambient
-🎻 Classical / Jazz
-🔀 Everything. My playlist has identity issues.
-❓ Something else. Don't make me explain.
+[ ] Investigate deployment failure:
+    "python package using conda workflow run failed for main branch"
 
-"python package using conda workflow run failed for main branch" error in deployment check that 
+[ ] Check deployment platform status and remaining hosting time.
 
-change variable names better
+[ ] Investigate and fix vulgar-word message deletion bypasses.
 
-[DONE] make the message deletion of containing vulger words smoother 
+[ ] Add reliable logging for message edits.
 
-add logs for edits and message delteion that is not bypass-able | some are still able to bypass the message delteion so figure that out
+[ ] Add reliable logging for message deletions.
 
-Some interactive commands
+[ ] Add logging for bulk message deletions.
 
-how much time is left by checking the platform 
+[ ] Distinguish between bot-triggered and user/moderator deletions.
 
-integrate ai with this bot and let bot it self interact with other in a seperate bot channel and bot have it own personality 
+[ ] Improve moderation handling for edited messages, attachments and embeds.
 
-Create a separate channel for child laboror after all new features are added 
+[ ] Review error handling and logging across all modules.
 
-Send a message of all the interactive commands of child labror 
+[ ] Rename unclear variables using consistent, descriptive names.
 
-[DONE] add a feature in child labourer that it wil make a list of song that ppl recommended and pin the list and also keep that list updated everytime 
--> NEED to add a review from which we can review which songs those are and then approve
--> and have childlabourer add all the songs that were recommended before its this new feature implemented
+==================================================
+2. COVER QUEUE — IMPROVEMENTS
+==================================================
 
-add a command where child labourer ping the recent join members maybe make a new roles for new mwmbers who join server as server being a community server and not from any invite. from the command child labourer pings them, greets them and give a small intro anobut altair and the server dew importat\nt channel and altair social should be includede too with a link. and i think this should trigger automatically if 2 ppl are joined without any invite and just by te name of the server 
+[DONE] Create song recommendation queue.
 
-make a interactive dashboard (use streamlit)
+[DONE] Automatically update and pin the song list.
 
-make a bot website (use github as host itself)
+[DONE] Add completed covers section.
+
+[DONE] Add moderator review system.
+
+[DONE] Add approval and rejection commands.
+
+[DONE] Add Cover Queue statistics.
+
+[ ] Prevent duplicate review submissions and repeated links.
+
+[ ] Improve song detection for different message formats.
+
+[ ] Verify initial history scanning.
+
+[ ] Verify periodic backup scanning.
+
+[ ] Improve .coverreview presentation and moderator workflow.
+
+[ ] Check .coverapprove and .coverreject numbering and edge cases.
+
+[ ] Add review and approval history/audit records.
+
+[ ] Improve multiple-singer completion credits.
+
+[ ] Improve cover links and singer credits.
+
+[ ] Improve Cover Queue statistics.
+
+[ ] Import historical song recommendations.
+    NOTE: Do this only after the approval system is ready.
+
+==================================================
+3. MODERATION SYSTEM
+==================================================
+
+[DONE] Make deletion of messages containing vulgar words smoother.
+
+[ ] Investigate and fix moderation bypasses.
+
+[ ] Add message edit logging.
+
+[ ] Add message deletion logging.
+
+[ ] Add bulk deletion logging.
+
+[ ] Record moderation reasons and responsible moderators
+    wherever available.
+
+[ ] Test edited messages, attachments, embeds and unusual
+    message formats.
+
+==================================================
+4. COMMANDS AND INTERACTIVITY
+==================================================
+
+[ ] Develop new interactive commands.
+
+[ ] Add interactive menus and buttons where useful.
+
+[ ] Improve existing command responses and embeds.
+
+[ ] Organize commands into help categories.
+
+[ ] Create a complete list of all interactive commands.
+
+[ ] Send a formatted message in Discord documenting all
+    interactive Child Labourer commands.
+
+[ ] Keep command documentation updated when commands change.
+
+==================================================
+5. AI INTEGRATION — BOT PERSONALITY
+==================================================
+
+[ ] Integrate an AI model/API.
+
+[ ] Develop a unique personality for Child Labourer.
+
+[ ] Create a separate AI interaction channel.
+
+[ ] Allow members to have natural conversations with the bot.
+
+[ ] Enable conversational responses instead of command-only
+    interactions.
+
+[ ] Implement conversation context and memory boundaries.
+
+[ ] Add safeguards against prompt injection and spam.
+
+[ ] Add moderator controls to enable/disable AI interactions.
+
+[ ] Add conversation reset controls.
+
+[ ] Keep AI functionality separate from existing bot systems.
+
+==================================================
+6. INTERACTIVE DASHBOARD — STREAMLIT
+==================================================
+
+[ ] Design the dashboard UI.
+
+[ ] Build the dashboard using Streamlit.
+
+[ ] Connect the dashboard to the bot's data.
+
+[ ] Add an overview page with bot status and statistics.
+
+[ ] Add member-related statistics.
+
+[ ] Add moderation logs and activity.
+
+[ ] Add Cover Queue management.
+
+[ ] Add command usage statistics.
+
+[ ] Add system logs, errors and uptime information.
+
+[ ] Add configurable settings.
+
+[ ] Implement authentication and access control.
+
+[ ] Ensure safe data sharing between the bot and dashboard.
+
+==================================================
+7. CHILD LABOURER WEBSITE — GITHUB PAGES
+==================================================
+
+[ ] Design the website.
+
+[ ] Set up GitHub Pages hosting.
+
+[ ] Create Home page.
+
+[ ] Create Features page.
+
+[ ] Create Commands documentation page.
+
+[ ] Create Cover Queue information page.
+
+[ ] Create AI feature information page.
+
+[ ] Create Updates/Changelog page.
+
+[ ] Create About page.
+
+[ ] Add GitHub repository link.
+
+[ ] Make the website responsive.
+
+==================================================
+8. FINAL SERVER INTEGRATION AND RELEASE
+==================================================
+
+[ ] Create a dedicated Child Labourer channel.
+
+[ ] Configure channel permissions.
+
+[ ] Configure the AI interaction channel.
+
+[ ] Publish the interactive commands guide.
+
+[ ] Publish the website.
+
+[ ] Deploy the Streamlit dashboard.
+
+[ ] Test all features in the actual Discord server.
+
+[ ] Update README and project documentation.
+
+[ ] Prepare a release changelog.
+
+[ ] Perform final deployment and reliability checks.
+
+==================================================
+9. DENIED / NOT PLANNED
+==================================================
+
+[DENIED] New-member pinging system.
+
+Original idea: Automatically or manually ping recent members
+who joined without an invite, assign a special role, and send
+a server introduction with important channel and social links.
+
+Status: Rejected. Do not implement unless reconsidered.
+
+==================================================
+10. DEVELOPMENT TRACKING
+==================================================
+
+[ ] Maintain this TODO list.
+
+[ ] Update completed tasks as development progresses.
+
+[ ] Record newly discovered bugs and feature requests.
+
+[ ] Maintain a development changelog.
+
+[ ] Test existing features before merging major changes.
+
+
+==================================================
+11. MUSIC GENRE ROLE PANEL
+==================================================
+
+[ ] Create a new interactive music genre role panel.
+
+Roles to create:
+
+[ ] 🎸 Rock / Metal
+[ ] 🎧 Pop / K-pop
+[ ] 🎤 Hip-hop / Rap
+[ ] 💜 Indie / Alternative
+[ ] 🌌 EDM / Electronic
+[ ] 🌙 Lo-fi / Ambient
+[ ] 🎻 Classical / Jazz
+[ ] 🔀 Everything. My playlist has identity issues.
+[ ] ❓ Something else. Don't make me explain.
+
+[ ] Configure role IDs in the bot.
+[ ] Set up interactive role selection.
+[ ] Allow members to select multiple genres.
+[ ] Allow members to remove roles by deselecting them.
+[ ] Keep the role panel synchronized with assigned roles.
+[ ] Test role assignment and removal permissions.
+[ ] Publish and pin the panel in the designated channel.
+
+
+==================================================
+END OF TODO
+==================================================
