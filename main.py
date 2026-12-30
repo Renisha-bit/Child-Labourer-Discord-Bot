@@ -287,7 +287,7 @@ DEPLOYMENT_TIMEZONE = ZoneInfo("Asia/Kolkata")
 
 # Date and time when the deployment expires
 DEPLOYMENT_EXPIRY = datetime(
-    2026, 10, 22, 9, 0,
+    2027, 1, 3, 9, 0,
     tzinfo=DEPLOYMENT_TIMEZONE
 )
 

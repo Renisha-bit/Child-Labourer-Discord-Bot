@@ -7,10 +7,10 @@ high to low priority todo list
 1. PRIORITY — EXISTING SYSTEM FIXES
 ==================================================
 
-[ ] Investigate deployment failure:
+[DONE] Investigate deployment failure:
     "python package using conda workflow run failed for main branch"
 
-[ ] Check deployment platform status and remaining hosting time.
+[ ] Check deployment platform status and remaining hosting time ane the reminders. 
 
 [ ] Investigate and fix vulgar-word message deletion bypasses.
 
@@ -266,3 +266,8 @@ Roles to create:
 ==================================================
 END OF TODO
 ==================================================
+
+members spend in your study voice channels, ranks them on leaderboards, gives them roles as their hours grow, and pays them in-server coins they can spend on gear shown on their profile card. Members also get Pomodoro timers and a personal to-do list.
+
+also add a somethings like this to child labourer
+
